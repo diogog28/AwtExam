@@ -5,94 +5,202 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Final EXAM ATW</title>
 <style>
-body { font-family: Arial; margin:0; padding:0; text-align:center; } /* Basic page style */
-header, footer { padding:10px; background:#eee; } /* Header/Footer style */
-main { padding:20px; } /* Main content padding */
-#tasks { list-style:none; padding:0; } /* Remove bullets for task list */
-#tasks li { padding:8px; margin:4px 0; background:#cfc; cursor:pointer; border-radius:4px; } /* Task items style */
-#tasks li:hover { background:#afa; } /* Hover effect */
-.hidden { display:none; } /* Hidden class */
-#back-btn, #show-btn { padding:5px 10px; margin:10px 0; cursor:pointer; } /* Buttons style */
-#output { margin-top:10px; font-weight:bold; } /* Output text style */
-footer a { margin:0 10px; text-decoration:none; color:#333; } /* Footer links */
-footer a:hover { text-decoration:underline; } /* Footer link hover */
-header img { width:30px; height:30px; } /* Icon size */
-
+    body { font-family: Arial; margin:0; padding:0; text-align:center; }
+    header, footer { padding:10px; background:#eee; }
+    main { padding:20px; min-height: 400px; }
+    #tasks { list-style:none; padding:0; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; }
+    #tasks li { padding:12px; background:#cfc; cursor:pointer; border-radius:4px; border: 1px solid #add; }
+    #tasks li:hover { background:#afa; }
+    .hidden { display:none; }
+    #back-btn, #show-btn { padding:10px 20px; margin:10px 5px; cursor:pointer; background: #333; color: white; border: none; border-radius: 4px; }
+    #output { margin-top:20px; padding: 15px; background: #f9f9f9; border: 1px dashed #ccc; min-height: 20px; line-height: 1.6; }
+    input { padding: 8px; width: 80%; max-width: 300px; }
+    footer a { margin:0 10px; text-decoration:none; color:#333; font-weight: bold; }
 </style>
 </head>
 <body>
 
 <header>
-    <h1>Advanced Web Technologies</h1> <!-- Header title -->
-    <h2>Diogo Gonçalves</h2> <!-- Header subtitle -->
-    
-    <img src="https://png.pngtree.com/png-vector/20190411/ourmid/pngtree-vector-business-men-icon-png-image_925963.jpg" alt="icon"> <!-- Header icon -->
-
+    <h1>Advanced Web Technologies</h1>
+    <h2>Diogo Gonçalves</h2>
+    <img src="https://png.pngtree.com/png-vector/20190411/ourmid/pngtree-vector-business-men-icon-png-image_925963.jpg" alt="icon" style="width:50px; height:50px; border-radius: 50%;">
 </header>
 
 <main>
     <section id="task-list">
-        <h1>Tasks</h1> <!-- Task list title -->
-        <ul id="tasks"></ul> <!-- Tasks inserted by JS -->
+        <h1>Tasks (1-30)</h1>
+        <ul id="tasks"></ul>
     </section>
 
     <section id="task-details" class="hidden">
-        <button id="back-btn">← Back</button> <!-- Back button -->
-        <h2 id="task-title"></h2> <!-- Task title -->
-        <p id="task-description"></p> <!-- Task description -->
-        <input type="text" id="name" placeholder="Type something"> <!-- Input text -->
-        <button id="show-btn">View</button> <!-- View button -->
-        <p id="output"></p> <!-- Output -->
+        <button id="back-btn">← Back to List</button>
+        <h2 id="task-title"></h2>
+        <p id="task-description"></p>
+        <div id="input-container">
+            <input type="text" id="name" placeholder="Enter value here...">
+            <button id="show-btn">Execute Action</button>
+        </div>
+        <div id="output"></div>
     </section>
 </main>
 
 <footer>
-    <h3>Projects</h3> <!-- Footer title -->
-    <a href="https://github.com/diogog28/daily-mojo-app" target="_blank">Mini Project</a> <!-- Link 1 -->
-    <a href="https://github.com/diogo/project2" target="_blank">Certification</a> <!-- Link 2 -->
-    <a href="https://github.com/diogo/project3" target="_blank">Odin</a> <!-- Link 3 -->
+    <h3>Projects</h3>
+    <a href="https://github.com/diogog28/daily-mojo-app" target="_blank">Mini Project</a>
+    <a href="#" target="_blank">Certification</a>
+    <a href="#" target="_blank">Odin</a>
 </footer>
 
 <script>
-const taskList = document.getElementById("tasks"); // UL element
-const taskListView = document.getElementById("task-list"); // Task list section
-const taskDetailsView = document.getElementById("task-details"); // Task details section
-const taskTitle = document.getElementById("task-title"); // Task title
-const taskDescription = document.getElementById("task-description"); // Task description
-const backBtn = document.getElementById("back-btn"); // Back button
-const showBtn = document.getElementById("show-btn"); // View button
-const inputName = document.getElementById("name"); // Input field
-const output = document.getElementById("output"); // Output paragraph
+const taskList = document.getElementById("tasks");
+const taskListView = document.getElementById("task-list");
+const taskDetailsView = document.getElementById("task-details");
+const taskTitle = document.getElementById("task-title");
+const taskDescription = document.getElementById("task-description");
+const backBtn = document.getElementById("back-btn");
+const showBtn = document.getElementById("show-btn");
+const inputField = document.getElementById("name");
+const output = document.getElementById("output");
 
-const tasks = []; // Array of tasks
-for (let i = 1; i <= 30; i++) tasks.push({title:"Descirption" + i, description:"This is the task for the Advanced Web Technologis "+i}); // Create 30 tasks
+let currentTaskId = 0;
+let stopwatchInterval;
+let seconds = 0;
 
-tasks.forEach((task,index)=>{ 
-    const li=document.createElement("li"); 
-    li.textContent=task.title; // Set task title
-    li.addEventListener("click",()=>{
-        taskTitle.textContent=task.title; // Show title
-        taskDescription.textContent=task.description; // Show description
-        taskListView.classList.add("hidden"); // Hide list
-        taskDetailsView.classList.remove("hidden"); // Show details
-        inputName.value=""; output.textContent=""; // Clear input/output
-    });
-    taskList.appendChild(li); // Add to list
+// List of actions from the image
+const taskNames = [
+    "Reverse a string", "Extract 3rd and 4th characters", "Convert UPPER ↔ lower toggle",
+    "Find substring location", "Count special characters", "Find repeated characters",
+    "Create array of numbers and display", "Find last element from array (popup)",
+    "Find 10th character from string (popup)", "Merge two arrays", "Apply map() to double elements",
+    "Find max and min from array", "Splice: insert elements", "Splice: delete range",
+    "Function: arithmetic choice", "Function: prime number check", "Function: palindrome check",
+    "Function: Fibonacci series", "Function: power of number", "Popup: 10-digit limit",
+    "Popup: string to array", "Validate: email format", "Validate: mobile number",
+    "Signup form", "Display submitted data", "Prevent submit if validation fails",
+    "Create person object", "Display object + loop properties", "Stopwatch (setInterval)",
+    "Keypress event: live display"
+];
+
+// Generate tasks
+taskNames.forEach((name, index) => {
+    const li = document.createElement("li");
+    li.textContent = `${index + 1}. ${name}`;
+    li.onclick = () => {
+        currentTaskId = index + 1;
+        taskTitle.textContent = name;
+        taskDescription.textContent = `Exercise number ${currentTaskId}`;
+        taskListView.classList.add("hidden");
+        taskDetailsView.classList.remove("hidden");
+        output.innerHTML = "";
+        inputField.value = "";
+        clearInterval(stopwatchInterval);
+    };
+    taskList.appendChild(li);
 });
 
-backBtn.addEventListener("click",()=>{ 
-    taskDetailsView.classList.add("hidden"); // Hide details
-    taskListView.classList.remove("hidden"); // Show list
-});
+backBtn.onclick = () => {
+    taskDetailsView.classList.add("hidden");
+    taskListView.classList.remove("hidden");
+    clearInterval(stopwatchInterval);
+};
 
-showBtn.addEventListener("click",()=>{
-    const value=inputName.value.trim(); // Read input
-    if(!value){ output.textContent="Write Something"; return;} // Empty check
-    const char3=value.charAt(2); // 3rd character
-    const char4=value.charAt(3); // 4th character
-    const lower=value.toLowerCase(); // Lowercase
-    output.innerHTML=`You wrote: ${value}<br>Lowercase: ${lower}<br>3rd character: ${char3}<br>4th character: ${char4}`; // Show result
-});
+// Main Logic for all 30 tasks
+showBtn.onclick = () => {
+    const val = inputField.value;
+    output.innerHTML = "";
+
+    switch(currentTaskId) {
+        case 1: output.textContent = val.split('').reverse().join(''); break;
+        case 2: output.textContent = `3rd: ${val[2] || 'N/A'}, 4th: ${val[3] || 'N/A'}`; break;
+        case 3: output.textContent = val === val.toUpperCase() ? val.toLowerCase() : val.toUpperCase(); break;
+        case 4: 
+            let sub = prompt("Enter substring to find:");
+            output.textContent = val.includes(sub) ? `Found at index: ${val.indexOf(sub)}` : "Not found";
+            break;
+        case 5: output.textContent = `Special chars: ${val.replace(/[a-zA-Z0-9 ]/g, '').length}`; break;
+        case 6: 
+            let counts = {}; 
+            [...val].forEach(char => counts[char] = (counts[char] || 0) + 1);
+            output.textContent = Object.keys(counts).filter(k => counts[k] > 1).join(', ');
+            break;
+        case 7: let arr = val.split(',').map(Number); output.textContent = `Array: [${arr}]`; break;
+        case 8: alert(`Last element: ${val.split(',').pop()}`); break;
+        case 9: alert(`10th char: ${val[9] || "Too short"}`); break;
+        case 10: output.textContent = `Merged: ${val.split(',').concat(['Extra', 'Data'])}`; break;
+        case 11: output.textContent = `Doubled: ${val.split(',').map(n => n * 2)}`; break;
+        case 12: 
+            let nums = val.split(',').map(Number);
+            output.textContent = `Max: ${Math.max(...nums)}, Min: ${Math.min(...nums)}`;
+            break;
+        case 13: 
+            let sArr = val.split(',');
+            sArr.splice(1, 0, "INSERTED");
+            output.textContent = sArr.join(', ');
+            break;
+        case 14:
+            let dArr = val.split(',');
+            dArr.splice(0, 2);
+            output.textContent = `After deleting first 2: ${dArr}`;
+            break;
+        case 15:
+            let op = prompt("Sum or Mult?");
+            let n = val.split(',').map(Number);
+            output.textContent = op === 'sum' ? n[0] + n[1] : n[0] * n[1];
+            break;
+        case 16:
+            const isPrime = num => {
+                for(let i = 2, s = Math.sqrt(num); i <= s; i++) if(num % i === 0) return false; 
+                return num > 1;
+            };
+            output.textContent = isPrime(Number(val)) ? "Is Prime" : "Not Prime";
+            break;
+        case 17:
+            let clean = val.replace(/[^A-Za-z0-9]/g, '').toLowerCase();
+            output.textContent = clean === clean.split('').reverse().join('') ? "Palindrome" : "Not Palindrome";
+            break;
+        case 18:
+            let fib = [0, 1];
+            for(let i=2; i<Number(val); i++) fib[i] = fib[i-1] + fib[i-2];
+            output.textContent = fib.join(', ');
+            break;
+        case 19: output.textContent = Math.pow(Number(val), 2); break;
+        case 20: val.length === 10 ? alert("Valid 10 digits") : alert("Must be 10 digits"); break;
+        case 21: alert(`Generated Array: ${JSON.stringify(val.split(','))}`); break;
+        case 22: output.textContent = /\S+@\S+\.\S+/.test(val) ? "Valid Email" : "Invalid Email"; break;
+        case 23: output.textContent = /^[0-9]{9,12}$/.test(val) ? "Valid Number" : "Invalid Number"; break;
+        case 24: 
+        case 25:
+        case 26:
+            if(val === "") { output.textContent = "Error: Input required (Validation Fail)"; }
+            else { output.textContent = `Successfully Submitted: ${val}`; }
+            break;
+        case 27:
+        case 28:
+            let person = { name: val, age: 25, gender: "Other" };
+            let str = "";
+            for(let key in person) str += `${key}: ${person[key]} | `;
+            output.textContent = str;
+            break;
+        case 29:
+            seconds = 0;
+            output.innerHTML = "Stopwatch started! Check console or wait: <span id='clock'>0</span>s";
+            stopwatchInterval = setInterval(() => {
+                seconds++;
+                document.getElementById('clock').textContent = seconds;
+            }, 1000);
+            break;
+        case 30:
+            output.textContent = "Type in the box above to see live updates below.";
+            break;
+    }
+};
+
+// Task 30 live listener
+inputField.onkeyup = () => {
+    if(currentTaskId === 30) {
+        output.textContent = `Live: ${inputField.value}`;
+    }
+};
 </script>
 
 </body>
