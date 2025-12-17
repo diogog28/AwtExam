@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Final EXAM ATW</title>
+<style>
+body { font-family: Arial; margin:0; padding:0; text-align:center; } /* Basic page style */
+header, footer { padding:10px; background:#eee; } /* Header/Footer style */
+main { padding:20px; } /* Main content padding */
+#tasks { list-style:none; padding:0; } /* Remove bullets for task list */
+#tasks li { padding:8px; margin:4px 0; background:#cfc; cursor:pointer; border-radius:4px; } /* Task items style */
+#tasks li:hover { background:#afa; } /* Hover effect */
+.hidden { display:none; } /* Hidden class */
+#back-btn, #show-btn { padding:5px 10px; margin:10px 0; cursor:pointer; } /* Buttons style */
+#output { margin-top:10px; font-weight:bold; } /* Output text style */
+footer a { margin:0 10px; text-decoration:none; color:#333; } /* Footer links */
+footer a:hover { text-decoration:underline; } /* Footer link hover */
+header img { width:30px; height:30px; } /* Icon size */
+
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Advanced Web Technologies</h1> <!-- Header title -->
+    <h2>Diogo Gonçalves</h2> <!-- Header subtitle -->
+    
+    <img src="https://png.pngtree.com/png-vector/20190411/ourmid/pngtree-vector-business-men-icon-png-image_925963.jpg" alt="icon"> <!-- Header icon -->
+
+</header>
+
+<main>
+    <section id="task-list">
+        <h1>Tasks</h1> <!-- Task list title -->
+        <ul id="tasks"></ul> <!-- Tasks inserted by JS -->
+    </section>
+
+    <section id="task-details" class="hidden">
+        <button id="back-btn">← Back</button> <!-- Back button -->
+        <h2 id="task-title"></h2> <!-- Task title -->
+        <p id="task-description"></p> <!-- Task description -->
+        <input type="text" id="name" placeholder="Type something"> <!-- Input text -->
+        <button id="show-btn">View</button> <!-- View button -->
+        <p id="output"></p> <!-- Output -->
+    </section>
+</main>
+
+<footer>
+    <h3>Projects</h3> <!-- Footer title -->
+    <a href="https://github.com/diogog28/daily-mojo-app" target="_blank">Mini Project</a> <!-- Link 1 -->
+    <a href="https://github.com/diogo/project2" target="_blank">Certification</a> <!-- Link 2 -->
+    <a href="https://github.com/diogo/project3" target="_blank">Odin</a> <!-- Link 3 -->
+</footer>
+
+<script>
+const taskList = document.getElementById("tasks"); // UL element
+const taskListView = document.getElementById("task-list"); // Task list section
+const taskDetailsView = document.getElementById("task-details"); // Task details section
+const taskTitle = document.getElementById("task-title"); // Task title
+const taskDescription = document.getElementById("task-description"); // Task description
+const backBtn = document.getElementById("back-btn"); // Back button
+const showBtn = document.getElementById("show-btn"); // View button
+const inputName = document.getElementById("name"); // Input field
+const output = document.getElementById("output"); // Output paragraph
+
+const tasks = []; // Array of tasks
+for (let i = 1; i <= 30; i++) tasks.push({title:"Descirption" + i, description:"This is the task for the Advanced Web Technologis "+i}); // Create 30 tasks
+
+tasks.forEach((task,index)=>{ 
+    const li=document.createElement("li"); 
+    li.textContent=task.title; // Set task title
+    li.addEventListener("click",()=>{
+        taskTitle.textContent=task.title; // Show title
+        taskDescription.textContent=task.description; // Show description
+        taskListView.classList.add("hidden"); // Hide list
+        taskDetailsView.classList.remove("hidden"); // Show details
+        inputName.value=""; output.textContent=""; // Clear input/output
+    });
+    taskList.appendChild(li); // Add to list
+});
+
+backBtn.addEventListener("click",()=>{ 
+    taskDetailsView.classList.add("hidden"); // Hide details
+    taskListView.classList.remove("hidden"); // Show list
+});
+
+showBtn.addEventListener("click",()=>{
+    const value=inputName.value.trim(); // Read input
+    if(!value){ output.textContent="Write Something"; return;} // Empty check
+    const char3=value.charAt(2); // 3rd character
+    const char4=value.charAt(3); // 4th character
+    const lower=value.toLowerCase(); // Lowercase
+    output.innerHTML=`You wrote: ${value}<br>Lowercase: ${lower}<br>3rd character: ${char3}<br>4th character: ${char4}`; // Show result
+});
+</script>
+
+</body>
+</html>
