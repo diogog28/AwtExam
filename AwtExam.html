@@ -47,8 +47,8 @@
 <footer>
     <h3>Projects</h3>
     <a href="https://github.com/diogog28/daily-mojo-app" target="_blank">Mini Project</a>
-    <a href="#" target="_blank">Certification</a>
-    <a href="#" target="_blank">Odin</a>
+    <a href="https://eu.docworkspace.com/d/cICOk263FAuD0mskG?utm_source=wps_office_mac&utm_medium=comp_border_bar&utm_content=link" target="_blank">Certification</a>
+    <a href="https://eu.docworkspace.com/d/cIAKk263FAsH1mskG?utm_source=wps_office_mac&utm_medium=comp_border_bar&utm_content=link" target="_blank">Odin</a>
 </footer>
 
 <script>
@@ -88,7 +88,7 @@ taskNames.forEach((name, index) => {
     li.onclick = () => {
         currentTaskId = index + 1;
         taskTitle.textContent = name;
-        taskDescription.textContent = `Exercise number ${currentTaskId}`;
+        taskDescription.textContent = `This is the description of the TASK`;
         taskListView.classList.add("hidden");
         taskDetailsView.classList.remove("hidden");
         output.innerHTML = "";
@@ -171,8 +171,6 @@ showBtn.onclick = () => {
         case 24: 
         case 25:
         case 26:
-            if(val === "") { output.textContent = "Error: Input required (Validation Fail)"; }
-            else { output.textContent = `Successfully Submitted: ${val}`; }
             break;
         case 27:
         case 28:
@@ -182,12 +180,6 @@ showBtn.onclick = () => {
             output.textContent = str;
             break;
         case 29:
-            seconds = 0;
-            output.innerHTML = "Stopwatch started! Check console or wait: <span id='clock'>0</span>s";
-            stopwatchInterval = setInterval(() => {
-                seconds++;
-                document.getElementById('clock').textContent = seconds;
-            }, 1000);
             break;
         case 30:
             output.textContent = "Type in the box above to see live updates below.";
